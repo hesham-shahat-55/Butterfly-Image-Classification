@@ -1,101 +1,145 @@
 # Butterfly Image Classification Using AlexNet
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![Computer Vision](https://img.shields.io/badge/Computer%20Vision-Deep%20Learning-blue)
+![Accuracy](https://img.shields.io/badge/Best%20Accuracy-95.59%25-brightgreen)
+
 ## Overview
 
-This project implements a deep learning system for butterfly image classification using PyTorch. It explores two different training approaches based on the AlexNet architecture:
+A deep learning project for butterfly image classification using AlexNet and PyTorch. The project compares two training approaches:
 
-- **Training from Scratch:** Training a custom AlexNet model with randomly initialized weights.
-- **Transfer Learning:** Using a pretrained AlexNet model with ImageNet weights and adapting its classification layer to the butterfly dataset.
+- **Training from Scratch:** Implementing and training a custom AlexNet architecture with randomly initialized weights.
+- **Transfer Learning:** Adapting a pretrained AlexNet model using ImageNet weights.
 
-The main objective is to compare the performance and effectiveness of both approaches.
+The objective is to investigate the effectiveness of pretrained models compared with training from scratch on a relatively small image classification dataset.
 
 ## Dataset
 
-The project uses the [Butterfly Image Classification Dataset](https://www.kaggle.com/datasets/phucthaiv02/butterfly-image-classification) available on Kaggle.
+The project uses the [Butterfly Image Classification Dataset](https://www.kaggle.com/datasets/phucthaiv02/butterfly-image-classification) from Kaggle.
 
-- Selected classes: Top 10 butterfly species by image count.
-- Image size: 224 × 224 pixels.
-- Training set: 80%.
-- Validation set: 20%.
-- Stratified splitting with a random state of 42.
+| Property | Value |
+|---|---|
+| Total Images | 1,016 |
+| Number of Classes | 10 |
+| Training Images | 812 |
+| Validation Images | 204 |
+| Image Size | 224 × 224 × 3 |
+| Training Split | 80% |
+| Validation Split | 20% |
+| Random State | 42 |
 
-## Project Workflow
+The ten most frequent butterfly classes were selected from the original dataset. Stratified splitting was applied to preserve class distribution.
 
-1. Dataset collection and exploration.
-2. Image preprocessing and normalization.
-3. Dataset splitting and DataLoader creation.
-4. Model implementation.
-5. Model training and validation.
-6. Performance evaluation.
-7. Sample predictions.
-8. Model saving.
+### Butterfly Classes
 
-## Model Architecture
+- Atala
+- Banded Orange Heliconian
+- Brown Siproeta
+- Crecent
+- Milberts Tortoiseshell
+- Mourning Cloak
+- Orange Tip
+- Red Cracker
+- Scarce Swallow
+- Sleepy Orange
 
-AlexNet is a convolutional neural network designed for image classification.
+## Methodology
 
-Its main components include:
+### Data Preprocessing
 
-- 5 convolutional layers.
-- ReLU activation functions.
-- Max pooling layers.
-- 3 fully connected layers.
-- Dropout for regularization.
-- Output layer with 10 classes.
+- Image resizing.
+- RGB conversion.
+- Tensor conversion.
+- Image normalization.
+- Stratified dataset splitting.
+- Custom PyTorch Dataset and DataLoader implementation.
 
-### Training from Scratch
+### AlexNet from Scratch
 
-The model is implemented using PyTorch and trained with randomly initialized weights. All model parameters are trainable.
+A custom AlexNet architecture implemented using PyTorch, consisting of convolutional layers, ReLU activation functions, max pooling, fully connected layers, and dropout.
 
-### Transfer Learning
+All model parameters are trained from scratch. Training was initially performed for 30 epochs and extended to 50 and 70 epochs.
+
+### AlexNet Transfer Learning
 
 A pretrained AlexNet model is loaded from Torchvision using ImageNet weights.
 
-- Pretrained parameters are frozen.
-- The final classification layer is replaced with a new layer containing 10 output neurons.
-- Only the new classification layer is trained.
+- Freeze all pretrained parameters.
+- Replace the final fully connected layer with a 10-class classification layer.
+- Train only the new classification layer.
+- Save the model with the highest validation accuracy.
 
 ## Training Configuration
 
 | Parameter | From Scratch | Transfer Learning |
 |---|---|---|
-| Architecture | Custom AlexNet | Pretrained AlexNet |
+| Architecture | Custom AlexNet | Torchvision AlexNet |
 | Initial Weights | Random | ImageNet |
 | Input Size | 224 × 224 | 224 × 224 |
+| Output Classes | 10 | 10 |
 | Batch Size | 32 | 32 |
-| Epochs | 30 | 30 |
+| Total Epochs | 70 | 30 |
 | Optimizer | Adam | Adam |
-| Learning Rate | 0.0003 | 0.001 |
 | Loss Function | Cross Entropy | Cross Entropy |
-| Trainable Layers | All Layers | Final Layer |
+| Trainable Parameters | All | Final Layer |
 
-## Evaluation Metrics
+## Experimental Results
 
-The models are evaluated using:
+### Training from Scratch
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Training and validation loss
-- Confusion matrix
+| Training Epochs | Best Validation Accuracy |
+|---|---|
+| 30 | 89.71% |
+| 50 | 94.12% |
+| 70 | 94.12% |
 
-## Results
+### Model Comparison
 
-| Model | Validation Accuracy | Precision | Recall | F1-score |
-|---|---|---|---|---|
-| AlexNet From Scratch | TBD | TBD | TBD | TBD |
-| AlexNet Transfer Learning | TBD | TBD | TBD | TBD |
+| Metric | From Scratch | Transfer Learning |
+|---|---|---|
+| Best Validation Accuracy | 94.12% | **95.59%** |
+| Weighted Precision | 95% | **96%** |
+| Weighted Recall | 94% | **96%** |
+| Weighted F1-score | 94% | **96%** |
+| Training Epochs | 70 | **30** |
 
-Results will be updated after completing the experiments.
+### Key Findings
 
-## Technologies and Libraries
+- Transfer learning achieved the highest validation accuracy of **95.59%**.
+- The pretrained model outperformed the custom model by 1.47 percentage points.
+- Transfer learning achieved better results using approximately 57% fewer training epochs.
+- Training the custom AlexNet beyond 50 epochs did not improve its best validation accuracy.
+
+These results demonstrate the practical benefits of pretrained models for small image classification datasets.
+
+## Model Evaluation
+
+Both approaches are evaluated using:
+
+- Training and validation accuracy.
+- Training and validation loss.
+- Precision, recall, and F1-score.
+- Classification reports.
+- Confusion matrices.
+
+## Project Structure
+
+```text
+Butterfly-Image-Classification/
+│
+├── butterfly-image-classification-using-alexnet.ipynb
+├── alexnet-transfer-learning.ipynb
+└── README.md
+```
+
+## Technologies
 
 - Python
 - PyTorch
 - Torchvision
-- NumPy
 - Pandas
+- NumPy
 - Matplotlib
 - Seaborn
 - Scikit-learn
@@ -108,7 +152,7 @@ Results will be updated after completing the experiments.
 Install the required dependencies:
 
 ```bash
-pip install torch torchvision numpy pandas matplotlib seaborn scikit-learn pillow kagglehub jupyter
+pip install torch torchvision pandas numpy matplotlib seaborn scikit-learn pillow kagglehub jupyter
 ```
 
 ## Usage
@@ -116,36 +160,25 @@ pip install torch torchvision numpy pandas matplotlib seaborn scikit-learn pillo
 1. Clone or download the repository.
 2. Install the required dependencies.
 3. Open the desired Jupyter Notebook.
-4. Run all cells in sequential order.
-5. Evaluate the model and visualize its predictions.
+4. Run all cells sequentially.
+5. Explore the training results and evaluation metrics.
 
 The dataset is automatically downloaded using KaggleHub.
 
 GPU acceleration is recommended for faster training.
 
-## Project Structure
+## Saved Models
 
-```text
-Butterfly-Image-Classification/
-│
-├── Butterfly_Image_Classification.ipynb
-├── AlexNet_Transfer_Learning.ipynb
-├── README.md
-└── requirements.txt
-```
+| Model | File |
+|---|---|
+| AlexNet From Scratch | `best_butterfly_alexnet.pth` |
+| AlexNet Transfer Learning | `alexnet_transfer_learning.pth` |
 
-## Future Improvements
+The model weights are generated by running the corresponding notebooks.
 
-- Fine-tune pretrained layers.
-- Apply data augmentation techniques.
-- Experiment with different optimization algorithms.
-- Compare AlexNet with VGG, GoogLeNet, and ResNet.
-- Evaluate the models on an independent test set.
-- Deploy the trained model as an interactive web application.
+## Limitations
 
-## References
-
-- [AlexNet Research Paper](https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks)
-- [PyTorch Documentation](https://pytorch.org/docs/stable/)
-- [Torchvision Models](https://pytorch.org/vision/stable/models.html)
-- [Butterfly Classification Dataset](https://www.kaggle.com/datasets/phucthaiv02/butterfly-image-classification)
+- Only ten butterfly classes are considered.
+- Evaluation is performed on a validation set rather than an independent test set.
+- The custom and Torchvision AlexNet architectures are not identical.
+- The experiments use different training configurations, so the results represent a practical comparison rather than a controlled study of pretrained
